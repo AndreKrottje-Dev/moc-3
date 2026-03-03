@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brand House Styles — Samenvatting</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+    :root {
+      --bg: #f7f8f6;
+      --ink: #1c1f1e;
+      --muted: #4e5451;
+      --panel: #ffffff;
+      --border: #e2e6e1;
+      --shadow-soft: 0 12px 28px rgba(0,0,0,0.08);
+      --shadow-card: 0 10px 22px rgba(0,0,0,0.09);
+      --ease-smooth: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Source Sans 3', sans-serif;
+      line-height: 1.55;
+    }
+
+    header {
+      padding: 36px 48px 20px;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    h1 {
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+      font-size: 30px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    main {
+      padding: 28px 48px 60px;
+      display: grid;
+      gap: 28px;
+    }
+
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    h2 {
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    h3 {
+      margin: 16px 0 6px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    ul { margin: 6px 0 0 18px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .brand {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .color-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .color-table th,
+    .color-table td {
+      text-align: left;
+      padding: 6px 4px;
+      border-bottom: 1px solid #eef1ed;
+    }
+
+    .chip {
+      width: 20px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(0,0,0,0.15);
+      display: inline-block;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .example {
+      border-left: 3px solid #d0d7d2;
+      padding-left: 12px;
+      margin-top: 8px;
+      color: #2b302e;
+      font-size: 13px;
+    }
+
+    .note { color: #6b736f; font-size: 12px; }
+
+    .logo-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      align-items: center;
+    }
+
+    .logo-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+      align-items: center;
+      justify-items: center;
+      background: #ffffff;
+    }
+
+    .logo-card img { max-height: 56px; max-width: 100%; object-fit: contain; }
+
+    .app-mock {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--ease-smooth), box-shadow var(--ease-smooth);
+    }
+
+    .app-mock:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(0,0,0,0.11);
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .app-body { padding: 12px; display: grid; gap: 10px; }
+    .app-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fbfcfa 100%);
+      border: 1px solid #e9eee8;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12px;
+      transition: border-color var(--ease-smooth), box-shadow var(--ease-smooth);
+    }
+
+    .app-card:hover {
+      border-color: #d7ddd8;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+    }
+    .app-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; }
+    .app-btn {
+      border-radius: 999px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: inset 0 -1px 0 rgba(0,0,0,0.08);
+      transition: transform var(--ease-smooth), filter var(--ease-smooth), box-shadow var(--ease-smooth);
+      cursor: default;
+    }
+
+    .app-btn:hover {
+      transform: translateY(-1px);
+      filter: saturate(1.08);
+      box-shadow: inset 0 -1px 0 rgba(0,0,0,0.08), 0 8px 14px rgba(0,0,0,0.12);
+    }
+
+    .mobacc-accent { background: #C1121A; }
+    .mobacc-support { background: #63757D; }
+    .pharma-accent { background: #34E8FC; color: #0b1a1e; }
+    .pharma-support { background: #091118; }
+    .sportbase-accent { background: #747A72; }
+    .sportbase-support { background: #F39200; }
+    .usport-accent { background: #2C5748; }
+    .usport-support { background: #F9B90D; color: #1f2a24; }
+    .usport-dark { background: #1f2a24; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .app-mock,
+      .logo-card,
+      .app-card {
+        animation: rise-in 420ms cubic-bezier(0.16, 0.84, 0.44, 1) both;
+      }
+
+      .app-mock:nth-child(2) { animation-delay: 60ms; }
+      .app-mock:nth-child(3) { animation-delay: 120ms; }
+      .app-mock:nth-child(4) { animation-delay: 180ms; }
+    }
+
+    @keyframes rise-in {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Brand House Styles</h1>
+    <div class="subtitle">Samenvatting voor externe ontwikkelaars</div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Framework</h2>
+      <ol>
+        <li>Kies precies één merk en blijf consistent.</li>
+        <li>Gebruik uniforme layout (header, hero, card, CTA).</li>
+        <li>Kleurgebruik: Accent 1 = header/CTA, Donker = tekst/secundair, Wit = basis/achtergrond.</li>
+        <li>Gebruik merkfonts voor titels en body.</li>
+        <li>Mix nooit slogans of productlijnen tussen merken.</li>
+      </ol>
+      <div class="example"><strong>Voorbeeld:</strong> CTA‑knop in accentkleur, sub‑CTA in donker; body‑copy op wit vlak.</div>
+    </section>
+
+    <section>
+      <h2>Logo’s (goedgekeurde assets)</h2>
+      <div class="logo-row">
+        <div class="logo-card">
+          <img src="brand-assets/Logo's/Mobacc_sRGB_VRIJSTAAND_2000x493.png" alt="Mobacc logo" />
+          <div class="note">Mobacc</div>
+        </div>
+        <div class="logo-card">
+          <img src="brand-assets/Logo's/Logo_pharmaspray_2026_sRGB_zonder_PO.png" alt="Pharmaspray logo" />
+          <div class="note">Pharmaspray</div>
+        </div>
+        <div class="logo-card">
+          <img src="brand-assets/Logo's/Logo_Sportbase_WARM_GRIJS_sRGB_VRIJSTAAND.png" alt="Sportbase logo" />
+          <div class="note">Sportbase</div>
+        </div>
+        <div class="logo-card">
+          <img src="brand-assets/Logo's/U-Sport_logo_sRGB_VRIJSTAAND.png" alt="U-Sport logo" />
+          <div class="note">U‑Sport</div>
+        </div>
+      </div>
+      <div class="note" style="margin-top:8px;">Gebruik alleen deze logo’s of de PNG/SVG‑varianten uit dezelfde set.</div>
+    </section>
+
+    <section>
+      <h2>Voorbeeld app‑opbouw</h2>
+      <div class="grid">
+        <div class="app-mock">
+          <div class="app-header mobacc-accent">Mobacc Inspectie</div>
+          <div class="app-body">
+            <div class="app-card">Checklist: aerosol batch #4821<br/>Compliance status: OK</div>
+            <div class="app-card">Rapporteer veiligheidsincidenten met foto + locatie.</div>
+          </div>
+          <div class="app-actions">
+            <div class="app-btn mobacc-accent">Rapport</div>
+            <div class="app-btn mobacc-support">Documentatie</div>
+          </div>
+        </div>
+        <div class="app-mock">
+          <div class="app-header pharma-accent">Pharmaspray Care</div>
+          <div class="app-body">
+            <div class="app-card">Productscan: batch 2026‑P03<br/>Status: vrijgegeven</div>
+            <div class="app-card">Noteer toepassing, dosering en patiëntnotities.</div>
+          </div>
+          <div class="app-actions">
+            <div class="app-btn pharma-accent">Registreren</div>
+            <div class="app-btn pharma-support">Protocol</div>
+          </div>
+        </div>
+        <div class="app-mock">
+          <div class="app-header sportbase-accent">Sportbase Supply</div>
+          <div class="app-body">
+            <div class="app-card">Top producten: tapes, cold packs, braces.</div>
+            <div class="app-card">Service: onderhoud & training voor teams.</div>
+          </div>
+          <div class="app-actions">
+            <div class="app-btn sportbase-support">Bestel</div>
+            <div class="app-btn sportbase-accent">Service</div>
+          </div>
+        </div>
+        <div class="app-mock">
+          <div class="app-header usport-accent">U‑Sport Photo</div>
+          <div class="app-body">
+            <div class="app-card">Capture training momenten en label per productlijn.</div>
+            <div class="app-card">Medical • Personal • Technical • Nutrition</div>
+          </div>
+          <div class="app-actions">
+            <div class="app-btn usport-accent">Upload</div>
+            <div class="app-btn usport-support">Lijnen</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Mobacc</h2>
+      <div class="grid">
+        <div>
+          <h3>Positionering</h3>
+          Europese aerosol fabrikant voor technische aerosolen, coatings, smeermiddelen en verf.
+          <h3>Tone of voice</h3>
+          B2B, industrieel, precies, safety‑first.
+          <h3>Fonts</h3>
+          Zurich (Regular/Bold/Bold Condensed), Optima Regular, Abadi MT Condensed Light.
+        </div>
+        <div>
+          <h3>Kleuren</h3>
+          <table class="color-table">
+            <tr><th>Kleur</th><th>Pantone</th><th>CMYK</th><th>HEX</th></tr>
+            <tr><td><span class="chip" style="background:#FF1721"></span>Rood</td><td>Red 032 CVC</td><td>0/91/87/0</td><td>#FF1721</td></tr>
+            <tr><td><span class="chip" style="background:#63757D"></span>Antraciet</td><td>Cool Gray 11 U</td><td>47/37/33/27</td><td>#63757D</td></tr>
+            <tr><td><span class="chip" style="background:#FFFFFF"></span>Wit</td><td>—</td><td>0/0/0/0</td><td>#FFFFFF</td></tr>
+          </table>
+          <div class="example">Gebruik rood voor header/CTA, antraciet voor tekst/secondary.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Pharmaspray</h2>
+      <div class="grid">
+        <div>
+          <h3>Positionering</h3>
+          Publieke merkdetails beperkt; stijl klinisch en veilig.
+          <h3>Tone of voice</h3>
+          Klinisch, betrouwbaar, kalm.
+          <h3>Fonts</h3>
+          Swiss 721 BT, Elektra Light Pro.
+        </div>
+        <div>
+          <h3>Kleuren</h3>
+          <table class="color-table">
+            <tr><th>Kleur</th><th>Pantone</th><th>CMYK</th><th>HEX</th></tr>
+            <tr><td><span class="chip" style="background:#34E8FC"></span>Blauw</td><td>2995 C</td><td>80/9/1/0</td><td>#34E8FC</td></tr>
+            <tr><td><span class="chip" style="background:#091118"></span>Donker</td><td>Black 6 C</td><td>80/62/47/82</td><td>#091118</td></tr>
+            <tr><td><span class="chip" style="background:#053A3E"></span>Groenblauw</td><td>548 C</td><td>94/34/29/65</td><td>#053A3E</td></tr>
+            <tr><td><span class="chip" style="background:#FFFFFF"></span>Wit</td><td>—</td><td>0/0/0/0</td><td>#FFFFFF</td></tr>
+          </table>
+          <div class="example">Header/CTA blauw, secundair donker, veel witruimte.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sportbase</h2>
+      <div class="grid">
+        <div>
+          <h3>Positionering</h3>
+          Partner voor sportzorg‑professionals met assortiment + service.
+          <h3>Tone of voice</h3>
+          Professioneel, ondersteunend, praktisch.
+          <h3>Fonts</h3>
+          RF Rufo, Saira.
+        </div>
+        <div>
+          <h3>Kleuren</h3>
+          <table class="color-table">
+            <tr><th>Kleur</th><th>Pantone</th><th>CMYK</th><th>HEX</th></tr>
+            <tr><td><span class="chip" style="background:#747A72"></span>Grijs</td><td>403 C</td><td>39/36/40/25</td><td>#747A72</td></tr>
+            <tr><td><span class="chip" style="background:#F39200"></span>Oranje</td><td>—</td><td>—</td><td>#F39200*</td></tr>
+            <tr><td><span class="chip" style="background:#FFFFFF"></span>Wit</td><td>—</td><td>0/0/0/0</td><td>#FFFFFF</td></tr>
+          </table>
+          <div class="note">*Oranje exacte waarde graag bevestigen.</div>
+          <div class="example">Hoofdkleur grijs (header/CTA), oranje ondersteunend (accent/labels).</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>U‑Sport</h2>
+      <div class="grid">
+        <div>
+          <h3>Positionering</h3>
+          Sportzorg en performance met 4 productlijnen.
+          <h3>Tone of voice</h3>
+          Performance‑gericht, ondersteunend, atleet‑first.
+          <h3>Fonts</h3>
+          Theinhardt, Saira.
+        </div>
+        <div>
+          <h3>Kleuren</h3>
+          <table class="color-table">
+            <tr><th>Kleur</th><th>Pantone</th><th>CMYK</th><th>HEX</th></tr>
+            <tr><td><span class="chip" style="background:#2C5748"></span>Groen</td><td>5477 C</td><td>68/35/47/47</td><td>#2C5748</td></tr>
+            <tr><td><span class="chip" style="background:#F9B90D"></span>Oker</td><td>7408 C</td><td>1/27/95/1</td><td>#F9B90D</td></tr>
+            <tr><td><span class="chip" style="background:#FFFFFF"></span>Wit</td><td>—</td><td>0/0/0/0</td><td>#FFFFFF</td></tr>
+          </table>
+          <div class="example">Hoofdkleur groen (header/CTA), steun‑kleur geel (labels/accents).</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
